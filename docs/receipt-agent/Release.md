@@ -1,6 +1,6 @@
 # 构建试用包
 
-在仓库根目录运行下面的命令。打包只用 Python 3.10+ 标准库。生成单页中文指南还需要在构建环境中安装 `reportlab` 和 `pymupdf`。试用者无需安装这两个文档依赖。
+在仓库根目录运行下面的命令。打包只用 Python 3.10+ 标准库。生成两页 A4 中文指南需要在构建环境中安装 `weasyprint>=69,<70` 和 `pymupdf`，并提供 Noto Sans CJK SC 或苹方字体。试用者无需安装这些文档依赖。
 
 ```sh
 python3 tools/test_receipt_package.py
