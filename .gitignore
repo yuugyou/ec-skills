@@ -4,6 +4,7 @@
 *.csv
 *.tsv
 *.[pP][dD][fF]
+!/docs/receipt-agent/Quick-Start.pdf
 *.[hH][eE][iI][cCfF]
 *.[jJ][pP][gG]
 *.[jJ][pP][eE][gG]

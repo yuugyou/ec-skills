@@ -23,7 +23,7 @@ header{border-bottom:1.2pt solid #174c55;padding-bottom:10pt}
 .brand{white-space:nowrap;min-width:193pt;display:flex;align-items:center;gap:9pt;letter-spacing:1.2pt;font:bold 11pt Arial;color:#006c65}
 .meta{font-size:9.5pt;color:#425d6a}
 h1{margin:20pt 0 7pt;font-size:25pt;line-height:1.32;letter-spacing:.1pt}
-h2{margin:19pt 0 6pt;font-size:14pt;line-height:1.45}
+h2{margin:15pt 0 6pt;font-size:14pt;line-height:1.45}
 p{margin:0 0 7pt}
 .lead{color:#334e5d;font-size:11.6pt;line-height:1.62}
 .step{position:relative;padding-left:32pt}
@@ -144,8 +144,8 @@ def page(blocks, n, version):
 def build(output):
     source = (ROOT / "docs/receipt-agent/Quick-Start.md").read_text(encoding="utf-8")
     version = (ROOT / "skills/receipt-agent/VERSION").read_text().strip()
-    if f"receipt-agent-v{version}.zip" not in source:
-        raise ValueError("Update the installer filename in Quick-Start.md")
+    if "https://github.com/yuugyou/ec-skills" not in source:
+        raise ValueError("Missing HTTPS install URL in Quick-Start.md")
     pages = source.strip().split("\n\n---\n\n")
     doc = (
         '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Receipt Agent · Mac 使用指南</title><style>'
@@ -170,7 +170,8 @@ def build(output):
                 raise ValueError("Check margins and layout")
         s = "".join(p.get_text() for p in pdf).replace(" ", "").replace("\n", "")
         for t in [
-            f"receipt-agent-v{version}.zip",
+            "https://github.com/yuugyou/ec-skills",
+            "skills/receipt-agent",
             "scripts/bootstrap.py",
             "$receipt-agent",
             "差旅交通",
