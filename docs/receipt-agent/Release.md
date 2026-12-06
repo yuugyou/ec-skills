@@ -1,6 +1,6 @@
 # 发布指南与备用安装包
 
-在仓库根目录运行下面的命令。打包只用 Python 3.10+ 标准库。生成两页 A4 中文指南需要在构建环境中安装 `weasyprint>=69,<70` 和 `pymupdf`，并提供 Noto Sans CJK SC 或苹方字体。试用者无需安装这些文档依赖。
+在仓库根目录运行下面的命令。打包只用 Python 3.10+ 标准库。生成两页 A4 中文指南需要在构建环境中安装 `weasyprint>=69,<70` 和 `pymupdf`，并提供 Noto Sans CJK SC 或苹方字体。试用者无需安装这些文档依赖。PDF 从 Quick-Start.md 读取安装指令，其余图文在 tools/receipt_guide.py 中排版。修改流程时请同步更新两处。
 
 ```sh
 python3 tools/test_receipt_package.py
