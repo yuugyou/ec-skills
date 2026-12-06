@@ -1,0 +1,8 @@
+{
+  "name": "Receipt Agent",
+  "inputs": ["HEIC", "HEIF", "JPG", "JPEG", "PNG", "PDF（含多页）"],
+  "sources": ["本机可访问的 Google Drive 同步目录", "用户交给本地 Codex 的附件"],
+  "sheets": ["差旅交通", "接待费（含自食玩）"],
+  "features": ["首次引导", "一图多票", "凭证预览", "查重", "待确认续办", "Excel 备份与验证", "按月归档", "商户偏好"],
+  "not_supported": ["Gmail 直接导入", "自动查询外汇汇率", "无人值守后台运行", "远程同步状态保证", "任意列结构的 Excel"]
+}

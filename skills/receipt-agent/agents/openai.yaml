@@ -1,0 +1,4 @@
+interface:
+  display_name: "Receipt Agent"
+  short_description: "识别日文收据、核对重复交易并将费用记录到指定的 Excel 台账"
+  default_prompt: "使用 $receipt-agent 查看当前记账状态。首次使用请引导我选择自己的 Excel。"

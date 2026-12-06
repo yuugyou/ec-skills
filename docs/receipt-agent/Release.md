@@ -1,0 +1,15 @@
+# 构建试用包
+
+在仓库根目录运行下面的命令。打包只用 Python 3.10+ 标准库。生成单页中文指南还需要在构建环境中安装 `reportlab` 和 `pymupdf`。试用者无需安装这两个文档依赖。
+
+```sh
+python3 tools/test_receipt_package.py
+python3 tools/package_receipt.py ../receipt-release
+python3 tools/receipt_guide.py ../receipt-release
+```
+
+将生成的 ZIP 和 Quick-Start.pdf 一起交给试用者。发布前检查压缩包清单、核对脚本和规则中没有真实票据内容，并记录命令输出的 SHA-256。每次发布同步更新 VERSION、CHANGELOG.md 和 Quick-Start.md 中的文件名。
+
+安装程序使用当前 Mac 用户的 `~/.agents/skills/receipt-agent`，依赖安装在 `~/.local/share/receipt-agent/venv`。安装和数据绑定分开进行。若 Mac 缺少 Python 3.10+、本地 Codex 无法访问下载目录、或网络无法下载依赖，先解决对应的环境问题，再重新安装。
+
+升级前确认用户希望替换当前版本。由本地 Codex 在新包中运行 `python3 scripts/bootstrap.py --replace`。旧代码备份在 `~/.agents/receipt-agent-backups/`，依赖环境由各版本共用。用户台账与凭证保留在用户选择的目录。只在可信来源的包上执行安装程序。
